@@ -1,0 +1,182 @@
+{
+  "tipo": "H2B2A7_ETAPA_E3_CONSOLIDACION_5FOLDS",
+  "fecha_utc": "2026-11-24T03:01:32.549707+00:00",
+  "fuentes_sha256": {
+    "AUDITORIA_OOF_E1_PILOTO_FOLD1_RESULTADO.json": "3dc901c2db225ff68b0b6f79bb051e18dad8e30e9ac9ca340a6eea3c0b547eec",
+    "AUDITORIA_OOF_E2_FOLD2_RESULTADO.json": "4751e91adbd45b26384718e6e48059e5799665568c3cca87252a8b65244e503e",
+    "AUDITORIA_OOF_E2_FOLD3_RESULTADO.json": "4fcd685d36afade03d09fe57280fe77484564b6e548faeb2d6ec20f074109911",
+    "AUDITORIA_OOF_E2_FOLD4_RESULTADO.json": "67d50d5e7f5b5a52a6a08b7b35e67f21b62815a2934a23ff296d3ea214027fd4",
+    "AUDITORIA_OOF_E2_FOLD5_RESULTADO.json": "8775b2c20e23d05d80791e3db1d1e87ada24732522f5ca42b5212fd87cfe717b",
+    "AUDITORIA_OOF_ETAPA_C_EJECUCION_Y_FOLDS_RESULTADO.json": "459fd76996cdd5b6d8e993d3769d9d64faaba770fcdbfa03fa4540aa9e5c70b8",
+    "AUDITORIA_OOF_ETAPA_D_CONCORDANCIA_RESULTADO.json": "09a3a3bdbbf126913934e66d2ff7f5b6826c6fe85fc6345fbef36e257739a580"
+  },
+  "sha256_notebook_pinned": "da4c720fa3af1ce13d88184a703aa214cc7d243961e56e12617af9631532a9fd",
+  "sha256_celda167_pinned": "496fcbaf2ce141d5d446afc7923d4416a378889263ff2c7647c43af3d14a41ef",
+  "protocolo": {
+    "n_folds": 5,
+    "n_train": 7483,
+    "seed_particion": 1300042,
+    "semillas_fit": [
+      1301042,
+      1302042,
+      1303042,
+      1304042,
+      1305042
+    ],
+    "r_plus": 96,
+    "r_minus": 64,
+    "weights": null,
+    "threshold": 0.5
+  },
+  "por_fold": [
+    {
+      "n": 1497,
+      "max_error_absoluto": 1.1920928955078125e-07,
+      "mae": 8.918797882222779e-09,
+      "rmse": 2.1677130843469018e-08,
+      "exactos": 1212,
+      "a_tol_1e_minus_6": 1497,
+      "a_tol_1e_minus_7": 1494,
+      "fold": 1,
+      "n_fit": 5986,
+      "n_hold": 1497,
+      "predicciones_coincidentes": 1497,
+      "segundos": 1438.475,
+      "afm_hold": 629,
+      "fm_hold": 868,
+      "sha256_indice_hold": "d41e655921df3f2cdc4238e0353041e6badcc9692d90a484634a2c0c4c052a5e",
+      "sha256_informe": "3dc901c2db225ff68b0b6f79bb051e18dad8e30e9ac9ca340a6eea3c0b547eec"
+    },
+    {
+      "n": 1497,
+      "max_error_absoluto": 1.1920928955078125e-07,
+      "mae": 9.297050470977763e-09,
+      "rmse": 2.2417176612407754e-08,
+      "exactos": 1195,
+      "a_tol_1e_minus_6": 1497,
+      "a_tol_1e_minus_7": 1489,
+      "fold": 2,
+      "n_fit": 5986,
+      "n_hold": 1497,
+      "predicciones_coincidentes": 1497,
+      "segundos": 1433.116,
+      "afm_hold": 629,
+      "fm_hold": 868,
+      "sha256_indice_hold": "a5f9575f2ad44a85aa560bae6c3952e52c05ff1bb64d5bb33b5245c3281306f9",
+      "sha256_informe": "4751e91adbd45b26384718e6e48059e5799665568c3cca87252a8b65244e503e"
+    },
+    {
+      "n": 1497,
+      "max_error_absoluto": 1.1920928955078125e-07,
+      "mae": 1.0133187772436149e-08,
+      "rmse": 2.4248006259560328e-08,
+      "exactos": 1191,
+      "a_tol_1e_minus_6": 1497,
+      "a_tol_1e_minus_7": 1485,
+      "fold": 3,
+      "n_fit": 5986,
+      "n_hold": 1497,
+      "predicciones_coincidentes": 1497,
+      "segundos": 1527.006,
+      "afm_hold": 629,
+      "fm_hold": 868,
+      "sha256_indice_hold": "0f1f19f39b0e4e15bbca0154596927fdb2b7f7db3d351dd68ca9e05ae2986fbb",
+      "sha256_informe": "4fcd685d36afade03d09fe57280fe77484564b6e548faeb2d6ec20f074109911"
+    },
+    {
+      "n": 1496,
+      "max_error_absoluto": 1.1920928955078125e-07,
+      "mae": 9.681770508302087e-09,
+      "rmse": 2.2674789167936417e-08,
+      "exactos": 1179,
+      "a_tol_1e_minus_6": 1496,
+      "a_tol_1e_minus_7": 1489,
+      "fold": 4,
+      "n_fit": 5987,
+      "n_hold": 1496,
+      "predicciones_coincidentes": 1496,
+      "segundos": 1433.467,
+      "afm_hold": 629,
+      "fm_hold": 867,
+      "sha256_indice_hold": "9f5110e582215bd01e10db8ff5d9152c5b07e7abd6b9d50bc2f81d88cf9dcaea",
+      "sha256_informe": "67d50d5e7f5b5a52a6a08b7b35e67f21b62815a2934a23ff296d3ea214027fd4"
+    },
+    {
+      "n": 1496,
+      "max_error_absoluto": 1.1920928955078125e-07,
+      "mae": 1.0060275939696613e-08,
+      "rmse": 2.3409124000827255e-08,
+      "exactos": 1173,
+      "a_tol_1e_minus_6": 1496,
+      "a_tol_1e_minus_7": 1488,
+      "fold": 5,
+      "n_fit": 5987,
+      "n_hold": 1496,
+      "predicciones_coincidentes": 1496,
+      "segundos": 1406.253,
+      "afm_hold": 628,
+      "fm_hold": 868,
+      "sha256_indice_hold": "4b81c7e1c3b46a75ce24ff82fc5d8b26ac27966ff667b25eb8862df177486812",
+      "sha256_informe": "8775b2c20e23d05d80791e3db1d1e87ada24732522f5ca42b5212fd87cfe717b"
+    }
+  ],
+  "global": {
+    "n": 7483,
+    "max_error_absoluto": 1.1920928955078125e-07,
+    "mae": 9.618148946449844e-09,
+    "rmse": 2.2902043570680123e-08,
+    "exactos": 5950,
+    "a_tol_1e_minus_6": 7483,
+    "a_tol_1e_minus_7": 7445,
+    "n_folds": 5,
+    "n_indices_unicos": 7483,
+    "n_faltantes": 0,
+    "n_duplicados": 0,
+    "coincidencia_decisiones": 7483,
+    "tiempo_ejecucion_total_s": 7238.317,
+    "distribucion_error_absoluto": [
+      {
+        "error": 0.0,
+        "n": 5950
+      },
+      {
+        "error": 2.9802322387695312e-08,
+        "n": 733
+      },
+      {
+        "error": 5.960464477539063e-08,
+        "n": 756
+      },
+      {
+        "error": 8.940696716308594e-08,
+        "n": 6
+      },
+      {
+        "error": 1.1920928955078125e-07,
+        "n": 38
+      }
+    ],
+    "hash_vector_historico_IEEE754_float32_orden_train": "d0158941b977d89f74dbb07b34827af16408b9e1ad64857f0625f3c18debb8ec",
+    "hash_vector_reproducido_IEEE754_float32_orden_train": "ad04c05bfb0ba9aa684da6a78a38719d0efff3d7e39afcdfeb3a1121b1616624"
+  },
+  "concordancia_con_ETAPA_D_documental": {
+    "FINE_EXT_reutilizacion_reportada": true,
+    "error_maximo_pesos_documental": 4.440892098500626e-16,
+    "metricas_historicas_documentales": {
+      "acc": 0.798342910597354,
+      "bal": 0.7943576207155998,
+      "auc": 0.8857203102578132,
+      "umbral_propuesto": 0.5,
+      "nota": "Evaluación independiente con >=0.5, bal_accuracy y roc_auc_score; confirmar contra la definición archivada evaluate_BWS."
+    }
+  },
+  "validacion_npy_directa": "NO REALIZADA; pasar --raiz para verificar directamente los NPY y etiquetas",
+  "limitaciones": [
+    "La concordancia actual por fila reproduce outputs numericos, no autentica fecha/cronologia historica.",
+    "El ajuste del soporte Phi3 con TRAIN completo puede implicar evaluacion transductiva; OOF supervisado no garantiza inductividad total.",
+    "Las cinco comparaciones contra el vector historico no constituyen validacion externa VAL/TEST ni prueba de ausencia de toda fuga.",
+    "Los scores historicos de los JSON provienen de los archivos historicos fijados por SHA durante E1/E2; sin --raiz no hay una segunda lectura actual del NPY."
+  ],
+  "dictamen": "OOF_TRAIN_5_FOLDS_REPRODUCIDO_NUMERICAMENTE_A_TOLERANCIA_1E-6; NO_AUTENTICA_FECHA",
+  "csv_orden_train_sha256": "9ea5cde08f1493612265ad9a1ad6a02e40d41e58ad5437e901a83635ff933b88"
+}

@@ -1,0 +1,222 @@
+{
+  "tipo": "H2B2A7_PHI3_ETAPA_F2_SOLAPAMIENTO_COMPOSICIONAL_Y_METRICAS",
+  "fecha_utc": "2026-11-25T16:09:51.216752+00:00",
+  "alcance": "Solo TRAIN; descriptivo OOF; lee etiquetas y scores historicos; no modelos ni eigsh",
+  "fuentes_sha256": {
+    "df": "42c0a2afc92c65b29a9f081bdff813362a8246f020e928bd634ed4a6599008f2",
+    "splits": "1f9eb162adaf0d10301f5b6deb761a15ba5ef9fbb231080e38f0902c826812ed",
+    "cache": "4a2ebcd6f1fc19663c68ae202eb9caca4a3d607a17dc410e2efaf5f7898f27d3",
+    "e3_csv": "9ea5cde08f1493612265ad9a1ad6a02e40d41e58ad5437e901a83635ff933b88",
+    "f1_json": "1748c27f503c884893c77844ffb29e2b4ea18d9958238b87d2df590311ccf4b9"
+  },
+  "script_sha256": "2e9e0b42b7ac5dfa40fe96a10f948a864e9388e270420ca18fbb71da31cf48f1",
+  "criterio_coincidencia": "Fracciones atomicas normalizadas, redondeadas a 12 decimales; se comparan tambien 10 y 16 decimales",
+  "n_composiciones": 84,
+  "por_fold": [
+    {
+      "fold": 1,
+      "n_hold": 1497,
+      "n_hold_composicion_vista_fit_12d": 368,
+      "n_hold_vista_fit_y_etiqueta_opuesta": 30,
+      "metricas_hold_total": {
+        "n": 1497,
+        "afm": 629,
+        "fm": 868,
+        "accuracy": 0.7969271877087508,
+        "balanced_accuracy": 0.79183456294462,
+        "roc_auc": 0.8838255441671001
+      },
+      "metricas_hold_vista_fit": {
+        "n": 368,
+        "afm": 173,
+        "fm": 195,
+        "accuracy": 0.842391304347826,
+        "balanced_accuracy": 0.8405217133540833,
+        "roc_auc": 0.9318660145249741
+      },
+      "metricas_hold_no_vista_fit": {
+        "n": 1129,
+        "afm": 456,
+        "fm": 673,
+        "accuracy": 0.7821080602302923,
+        "balanced_accuracy": 0.7755174526211517,
+        "roc_auc": 0.8665620682463961
+      }
+    },
+    {
+      "fold": 2,
+      "n_hold": 1497,
+      "n_hold_composicion_vista_fit_12d": 364,
+      "n_hold_vista_fit_y_etiqueta_opuesta": 36,
+      "metricas_hold_total": {
+        "n": 1497,
+        "afm": 629,
+        "fm": 868,
+        "accuracy": 0.7849031396125584,
+        "balanced_accuracy": 0.7832169048962218,
+        "roc_auc": 0.8736491981273765
+      },
+      "metricas_hold_vista_fit": {
+        "n": 364,
+        "afm": 154,
+        "fm": 210,
+        "accuracy": 0.8104395604395604,
+        "balanced_accuracy": 0.8088744588744589,
+        "roc_auc": 0.8943877551020409
+      },
+      "metricas_hold_no_vista_fit": {
+        "n": 1133,
+        "afm": 475,
+        "fm": 658,
+        "accuracy": 0.7766990291262136,
+        "balanced_accuracy": 0.7749624060150375,
+        "roc_auc": 0.8673604223324269
+      }
+    },
+    {
+      "fold": 3,
+      "n_hold": 1497,
+      "n_hold_composicion_vista_fit_12d": 377,
+      "n_hold_vista_fit_y_etiqueta_opuesta": 30,
+      "metricas_hold_total": {
+        "n": 1497,
+        "afm": 629,
+        "fm": 868,
+        "accuracy": 0.7969271877087508,
+        "balanced_accuracy": 0.7903024330918069,
+        "roc_auc": 0.8880116562754135
+      },
+      "metricas_hold_vista_fit": {
+        "n": 377,
+        "afm": 147,
+        "fm": 230,
+        "accuracy": 0.8169761273209549,
+        "balanced_accuracy": 0.8107216799763384,
+        "roc_auc": 0.9144631765749779
+      },
+      "metricas_hold_no_vista_fit": {
+        "n": 1120,
+        "afm": 482,
+        "fm": 638,
+        "accuracy": 0.7901785714285714,
+        "balanced_accuracy": 0.7838714083169657,
+        "roc_auc": 0.8795688679613418
+      }
+    },
+    {
+      "fold": 4,
+      "n_hold": 1496,
+      "n_hold_composicion_vista_fit_12d": 383,
+      "n_hold_vista_fit_y_etiqueta_opuesta": 37,
+      "metricas_hold_total": {
+        "n": 1496,
+        "afm": 629,
+        "fm": 867,
+        "accuracy": 0.821524064171123,
+        "balanced_accuracy": 0.8176532934318401,
+        "roc_auc": 0.9028152923939612
+      },
+      "metricas_hold_vista_fit": {
+        "n": 383,
+        "afm": 167,
+        "fm": 216,
+        "accuracy": 0.8433420365535248,
+        "balanced_accuracy": 0.8400559991128853,
+        "roc_auc": 0.9160567753382124
+      },
+      "metricas_hold_no_vista_fit": {
+        "n": 1113,
+        "afm": 462,
+        "fm": 651,
+        "accuracy": 0.8140161725067385,
+        "balanced_accuracy": 0.8099078341013826,
+        "roc_auc": 0.8986673848425002
+      }
+    },
+    {
+      "fold": 5,
+      "n_hold": 1496,
+      "n_hold_composicion_vista_fit_12d": 380,
+      "n_hold_vista_fit_y_etiqueta_opuesta": 38,
+      "metricas_hold_total": {
+        "n": 1496,
+        "afm": 628,
+        "fm": 868,
+        "accuracy": 0.7914438502673797,
+        "balanced_accuracy": 0.7887962664005401,
+        "roc_auc": 0.879134990754058
+      },
+      "metricas_hold_vista_fit": {
+        "n": 380,
+        "afm": 164,
+        "fm": 216,
+        "accuracy": 0.8368421052631579,
+        "balanced_accuracy": 0.8351964769647696,
+        "roc_auc": 0.9078449638663053
+      },
+      "metricas_hold_no_vista_fit": {
+        "n": 1116,
+        "afm": 464,
+        "fm": 652,
+        "accuracy": 0.7759856630824373,
+        "balanced_accuracy": 0.7728606938861857,
+        "roc_auc": 0.867990731436429
+      }
+    }
+  ],
+  "global": {
+    "n_train": 7483,
+    "n_composiciones_unicas_12d": 6151,
+    "n_grupos_12d_repetidos": 740,
+    "n_muestras_en_grupos_12d_repetidos": 2072,
+    "tamano_max_grupo_12d": 18,
+    "n_grupos_12d_distribuidos_en_varios_folds": 644,
+    "n_muestras_hold_con_composicion_vista_en_fit_12d": 1872,
+    "fraccion_hold_composicion_vista_en_fit_12d": 0.2501670453026861,
+    "n_muestras_hold_con_composicion_vista_y_etiqueta_opuesta": 171,
+    "n_grupos_12d_con_etiquetas_discordantes": 54,
+    "n_muestras_en_grupos_12d_con_etiquetas_discordantes": 190,
+    "n_hold_con_composicion_vista_en_fit_10d": 1872,
+    "n_hold_con_composicion_vista_en_fit_16d": 1872,
+    "metricas_historicas_todas": {
+      "n": 7483,
+      "afm": 3144,
+      "fm": 4339,
+      "accuracy": 0.798342910597354,
+      "balanced_accuracy": 0.7943576207155998,
+      "roc_auc": 0.8857203102578132
+    },
+    "metricas_hold_composicion_vista_en_fit": {
+      "n": 1872,
+      "afm": 805,
+      "fm": 1067,
+      "accuracy": 0.8301282051282052,
+      "balanced_accuracy": 0.827191813117407,
+      "roc_auc": 0.9127960788651063
+    },
+    "metricas_hold_composicion_no_vista_en_fit": {
+      "n": 5611,
+      "afm": 2339,
+      "fm": 3272,
+      "accuracy": 0.7877383710568526,
+      "balanced_accuracy": 0.7833179236733145,
+      "roc_auc": 0.8761480153159303
+    },
+    "metricas_ponderadas_inverso_tamano_grupo_composicional": {
+      "n": 7483,
+      "afm": 3144,
+      "fm": 4339,
+      "accuracy": 0.7902785196883717,
+      "balanced_accuracy": 0.7865106821636619,
+      "roc_auc": 0.8796579055735148
+    }
+  },
+  "dictamen": "DESCRIPTIVO_DE_COMPOSICIONES_REPETIDAS; NO_DEMUESTRA_FUGA_ETIQUETAS_NI_SESGO_CAUSAL",
+  "limitaciones": [
+    "Coincidencia composicional NO equivale a registro experimental o estructura cristalina identicos.",
+    "Las clases FM/AFM pueden ser distintas para una misma composicion; se cuenta discordancia.",
+    "La comparacion de metricas de vistos/no vistos es observacional y no aisla causalmente el efecto de repeticion.",
+    "No es validacion con particion agrupada ni reentrenamiento con soporte FIT-only.",
+    "No se usan filas VAL/TEST ni se modifica ningun modelo o archivo historico."
+  ]
+}

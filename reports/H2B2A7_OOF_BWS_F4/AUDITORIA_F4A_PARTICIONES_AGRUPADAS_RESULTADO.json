@@ -1,0 +1,104 @@
+{
+  "tipo": "H2B2A7_F4A_PREFLIGHT_SPLITS_AGRUPADOS_SIN_ENTRENAMIENTO",
+  "fecha_utc": "2026-11-26T06:53:52.921089+00:00",
+  "alcance": "SOLO TRAIN; nuevos folds agrupados por composicion; no hay score nuevo ni ajuste",
+  "metodo": "StratifiedGroupKFold(n_splits=5,shuffle=True,random_state=1300042), grupos=fracciones atomicas normalizadas redondeadas a 12 decimales",
+  "fuentes_sha256": {
+    "df": "42c0a2afc92c65b29a9f081bdff813362a8246f020e928bd634ed4a6599008f2",
+    "splits": "1f9eb162adaf0d10301f5b6deb761a15ba5ef9fbb231080e38f0902c826812ed",
+    "cache": "4a2ebcd6f1fc19663c68ae202eb9caca4a3d607a17dc410e2efaf5f7898f27d3",
+    "f2": "ee14bfd993396fbc90ba342e8d862267afd4aad650be525f594f0a2f85eeb4da",
+    "f3b": "0e9079ab02f1e5b793673680df9e9fbf28d140f1068f27fb2b7e3a3d9982dbed"
+  },
+  "script_sha256": "e684730d9303efb53751b66e364588b08e92f75d531fe70aca681fe6ce426ebb",
+  "seed": 1300042,
+  "original_train_n": 7483,
+  "labels": {
+    "afm": 3144,
+    "fm": 4339
+  },
+  "grupos": {
+    "grupos": 6151,
+    "grupos_repetidos": 740,
+    "filas_grupos_repetidos": 2072,
+    "max_grupo": 18,
+    "grupos_etiquetas_discordantes": 54,
+    "filas_grupos_etiquetas_discordantes": 190
+  },
+  "por_fold": [
+    {
+      "fold": 1,
+      "fit": 5986,
+      "hold": 1497,
+      "afm_hold": 629,
+      "fm_hold": 868,
+      "fraccion_fm_hold": 0.5798263193052772,
+      "grupos_fit": 4921,
+      "grupos_hold": 1230,
+      "grupos_compartidos_fit_hold": 0,
+      "sha256_indices_hold_int64_le": "862c1933ae8a6ce07713b2c0a06192fe8fbeaae070b7998740280f417a600c87"
+    },
+    {
+      "fold": 2,
+      "fit": 5987,
+      "hold": 1496,
+      "afm_hold": 629,
+      "fm_hold": 867,
+      "fraccion_fm_hold": 0.5795454545454546,
+      "grupos_fit": 4917,
+      "grupos_hold": 1234,
+      "grupos_compartidos_fit_hold": 0,
+      "sha256_indices_hold_int64_le": "68743088d8e555e2814bf494eb2e635b413d145a46882ba4b7cb208b0714e3e1"
+    },
+    {
+      "fold": 3,
+      "fit": 5985,
+      "hold": 1498,
+      "afm_hold": 629,
+      "fm_hold": 869,
+      "fraccion_fm_hold": 0.5801068090787717,
+      "grupos_fit": 4927,
+      "grupos_hold": 1224,
+      "grupos_compartidos_fit_hold": 0,
+      "sha256_indices_hold_int64_le": "fe37144bf5aa20208ca0c1899848649b903d9852c1c46d5a5b8576dbd7f3e17a"
+    },
+    {
+      "fold": 4,
+      "fit": 5987,
+      "hold": 1496,
+      "afm_hold": 628,
+      "fm_hold": 868,
+      "fraccion_fm_hold": 0.5802139037433155,
+      "grupos_fit": 4921,
+      "grupos_hold": 1230,
+      "grupos_compartidos_fit_hold": 0,
+      "sha256_indices_hold_int64_le": "8171dcafc77b31e10bacc3248d86b24b91826bbaefdd8b36dc9e385f3f0d008f"
+    },
+    {
+      "fold": 5,
+      "fit": 5987,
+      "hold": 1496,
+      "afm_hold": 629,
+      "fm_hold": 867,
+      "fraccion_fm_hold": 0.5795454545454546,
+      "grupos_fit": 4918,
+      "grupos_hold": 1233,
+      "grupos_compartidos_fit_hold": 0,
+      "sha256_indices_hold_int64_le": "80f9ac08e22c68a481f7ef5abfe6f497fcf5464406211cfb6c1f0a87a2aa8ee1"
+    }
+  ],
+  "invariantes": {
+    "composiciones_compartidas_FIT_HOLD": 0,
+    "duplicados_HOLD": 0,
+    "faltantes_HOLD": 0,
+    "solo_train": true,
+    "sin_reentrenamiento": true
+  },
+  "criterio_decision": "INSPECCIONAR balance FM/AFM y tamanos por fold ANTES de autorizar entrenamiento Helstrom; no hay metrica agrupada aun",
+  "limitaciones": [
+    "Agrupar misma composicion no prueba identidad estructural de registros",
+    "SGKF puede producir diferencias de balance y tamano entre folds",
+    "La prueba numerica sobre novel-composition requiere nuevos ajustes y representacion FIT-only",
+    "No sustituye OOF original ni demuestra fuga causal"
+  ]
+}

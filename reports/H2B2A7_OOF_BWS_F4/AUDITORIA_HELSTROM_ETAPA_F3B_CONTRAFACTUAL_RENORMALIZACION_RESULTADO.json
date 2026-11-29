@@ -1,0 +1,196 @@
+{
+  "tipo": "H2B2A7_PHI3_F3B_CONTRAFACTUAL_ANALITICO_NORMALIZACION",
+  "fecha_utc": "2026-11-26T06:47:28.062036+00:00",
+  "alcance": "Solo TRAIN: puntuaciones historicas reescaladas analiticamente; NO modelo FIT-only reentrenado",
+  "fuentes_sha256": {
+    "df": "42c0a2afc92c65b29a9f081bdff813362a8246f020e928bd634ed4a6599008f2",
+    "splits": "1f9eb162adaf0d10301f5b6deb761a15ba5ef9fbb231080e38f0902c826812ed",
+    "support": "f3b232dde3865498a0a17a6d3ab9a6d23399e5e60c7b3ad4082cdb6aad73c2c5",
+    "cache": "4a2ebcd6f1fc19663c68ae202eb9caca4a3d607a17dc410e2efaf5f7898f27d3",
+    "e3_csv": "9ea5cde08f1493612265ad9a1ad6a02e40d41e58ad5437e901a83635ff933b88",
+    "f1_json": "1748c27f503c884893c77844ffb29e2b4ea18d9958238b87d2df590311ccf4b9"
+  },
+  "f3a_json_sha256": "0fa413fb4f30f2465d1a1bb7a4acc9d3fa8ac746b909e980706e721323f52950",
+  "script_sha256": "25dc74be0e152a173c5ef151d68100df64d906cdb1921347e0845a49d94ea9b6",
+  "hipotesis": [
+    "Modos retenidos tienen autovalores no nulos y soporte dentro de FIT",
+    "Representacion FIT conserva exactamente las amplitudes de las coordenadas observadas",
+    "Re-normalizacion de HOLD restringido a norma unidad sin otras transformaciones",
+    "Scores originales no estaban recortados por clip",
+    "No se recomputan eigsh ni autovectores numericos"
+  ],
+  "formula_score_renorm": "clip(0.5 + (score_historico-0.5)/(1-masa_excluida), 1e-7, 1-1e-7)",
+  "interpretacion_sin_renorm": "Score invariante por proyeccion sobre modos no nulos con soporte FIT",
+  "por_fold": [
+    {
+      "fold": 1,
+      "n_hold": 1497,
+      "n_affected": 292,
+      "masa_extra": {
+        "n": 1497,
+        "min": 0.0,
+        "media": 0.025134562163794984,
+        "mediana": 0.0,
+        "max": 0.75,
+        "suma": 37.62643955920109
+      },
+      "max_abs_delta_score": 0.09441482007557556,
+      "auc_original": 0.8838255441671001,
+      "auc_renorm_analitico": 0.8840673148073528
+    },
+    {
+      "fold": 2,
+      "n_hold": 1497,
+      "n_affected": 291,
+      "masa_extra": {
+        "n": 1497,
+        "min": 0.0,
+        "media": 0.028123877820179475,
+        "mediana": 0.0,
+        "max": 0.75,
+        "suma": 42.101445096808675
+      },
+      "max_abs_delta_score": 0.17971605264915602,
+      "auc_original": 0.8736491981273765,
+      "auc_renorm_analitico": 0.873808546958452
+    },
+    {
+      "fold": 3,
+      "n_hold": 1497,
+      "n_affected": 282,
+      "masa_extra": {
+        "n": 1497,
+        "min": 0.0,
+        "media": 0.024781932310882573,
+        "mediana": 0.0,
+        "max": 0.75,
+        "suma": 37.09855266939121
+      },
+      "max_abs_delta_score": 0.10291578847429028,
+      "auc_original": 0.8880116562754135,
+      "auc_renorm_analitico": 0.8889201277721201
+    },
+    {
+      "fold": 4,
+      "n_hold": 1496,
+      "n_affected": 304,
+      "masa_extra": {
+        "n": 1496,
+        "min": 0.0,
+        "media": 0.027887339379633037,
+        "mediana": 0.0,
+        "max": 0.75,
+        "suma": 41.71945971193102
+      },
+      "max_abs_delta_score": 0.21965736150741572,
+      "auc_original": 0.9028152923939612,
+      "auc_renorm_analitico": 0.9024063754371102
+    },
+    {
+      "fold": 5,
+      "n_hold": 1496,
+      "n_affected": 317,
+      "masa_extra": {
+        "n": 1496,
+        "min": 0.0,
+        "media": 0.030096904021840763,
+        "mediana": 0.0,
+        "max": 0.8641975308641977,
+        "suma": 45.02496841667378
+      },
+      "max_abs_delta_score": 0.24796771138816454,
+      "auc_original": 0.879134990754058,
+      "auc_renorm_analitico": 0.879989873492031
+    }
+  ],
+  "global": {
+    "n": 7483,
+    "n_afectados": 1486,
+    "masses_all": {
+      "n": 7483,
+      "min": 0.0,
+      "media": 0.027204445470266708,
+      "mediana": 0.0,
+      "max": 0.8641975308641977,
+      "suma": 203.57086545400577
+    },
+    "masses_affected": {
+      "n": 1486,
+      "min": 1.8e-05,
+      "media": 0.13699250703499719,
+      "mediana": 0.09876543209876543,
+      "max": 0.8641975308641977,
+      "suma": 203.5708654540058
+    },
+    "scores_originales_minmax": [
+      0.043616414070129395,
+      0.9885381460189819
+    ],
+    "delta_abs_score_renorm": {
+      "n": 7483,
+      "min": 0.0,
+      "media": 0.0025263145217249454,
+      "mediana": 0.0,
+      "max": 0.24796771138816454,
+      "suma": 18.904411566067765
+    },
+    "num_scores_cambian_renorm": 1486,
+    "num_scores_recortados_renorm": 0,
+    "decisiones_iguales": 7483,
+    "metricas_oof_original": {
+      "n": 7483,
+      "afm": 3144,
+      "fm": 4339,
+      "accuracy": 0.798342910597354,
+      "balanced_accuracy": 0.7943576207155998,
+      "roc_auc": 0.8857203102578132
+    },
+    "metricas_oof_renorm_analitico": {
+      "n": 7483,
+      "afm": 3144,
+      "fm": 4339,
+      "accuracy": 0.798342910597354,
+      "balanced_accuracy": 0.7943576207155998,
+      "roc_auc": 0.8860567757254606
+    },
+    "metricas_originales_afectados": {
+      "n": 1486,
+      "afm": 866,
+      "fm": 620,
+      "accuracy": 0.7314939434724091,
+      "balanced_accuracy": 0.7169410712955375,
+      "roc_auc": 0.7930445876480667
+    },
+    "metricas_renorm_analitico_afectados": {
+      "n": 1486,
+      "afm": 866,
+      "fm": 620,
+      "accuracy": 0.7314939434724091,
+      "balanced_accuracy": 0.7169410712955375,
+      "roc_auc": 0.7940316993220592
+    },
+    "metricas_originales_no_afectados": {
+      "n": 5997,
+      "afm": 2278,
+      "fm": 3719,
+      "accuracy": 0.8149074537268635,
+      "balanced_accuracy": 0.8034807378100876,
+      "roc_auc": 0.8984644734192473
+    },
+    "metricas_renorm_analitico_no_afectados": {
+      "n": 5997,
+      "afm": 2278,
+      "fm": 3719,
+      "accuracy": 0.8149074537268635,
+      "balanced_accuracy": 0.8034807378100876,
+      "roc_auc": 0.8984644734192473
+    }
+  },
+  "dictamen": "ANALISIS_CONDICIONAL_DE_RENORMALIZACION_NO_ES_VALIDACION_FIT_ONLY",
+  "limitaciones": [
+    "No prueba espectro numerico ni presencia de modos casi nulos en modelos historicos",
+    "No cambia el esquema de particiones ni corrige solapamiento composicional",
+    "No infiere sesgo causal ni sustituye reentrenamiento grouped split",
+    "No utiliza VAL/TEST, no crea un modelo alternativo"
+  ]
+}

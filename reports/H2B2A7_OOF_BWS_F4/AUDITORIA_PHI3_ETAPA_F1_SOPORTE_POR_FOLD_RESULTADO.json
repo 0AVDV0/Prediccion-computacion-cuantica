@@ -1,0 +1,166 @@
+{
+  "tipo": "H2B2A7_PHI3_F1_INDUCTIVIDAD_SOPORTE_SOLO_LECTURA",
+  "fecha_utc": "2026-11-25T16:05:05.614380+00:00",
+  "metodo": "Comparacion soporte global TRAIN vs soporte reconstruido SOLO FIT por fold; sin etiquetas ni modelos",
+  "fuentes_sha256": {
+    "df": "42c0a2afc92c65b29a9f081bdff813362a8246f020e928bd634ed4a6599008f2",
+    "splits": "1f9eb162adaf0d10301f5b6deb761a15ba5ef9fbb231080e38f0902c826812ed",
+    "support": "f3b232dde3865498a0a17a6d3ab9a6d23399e5e60c7b3ad4082cdb6aad73c2c5",
+    "e3_csv": "9ea5cde08f1493612265ad9a1ad6a02e40d41e58ad5437e901a83635ff933b88"
+  },
+  "criterio_presencia": 1e-14,
+  "shape_train": [
+    7483,
+    84
+  ],
+  "n_triples_soporte_global": 8399,
+  "soporte_archivado_igual_al_recalculado_como_conjunto": true,
+  "lectura_de_etiquetas": false,
+  "lectura_de_val_test": false,
+  "ajuste_o_prediccion_de_modelo": false,
+  "por_fold": [
+    {
+      "fold": 1,
+      "fit": 5986,
+      "hold": 1497,
+      "triples_soporte_fit": 7779,
+      "triples_soporte_global": 8399,
+      "triples_globales_ausentes_en_fit": 620,
+      "hold_con_algun_triple_no_visto_en_fit": 292,
+      "hold_sin_triples_nuevos": 1205,
+      "fraccion_hold_con_triples_nuevos": 0.19505678022712092,
+      "masa_l2_en_triples_nuevos": {
+        "min": 0.0,
+        "media": 0.025134562163794984,
+        "mediana": 0.0,
+        "max": 0.75,
+        "suma": 37.62643955920109
+      },
+      "n_triples_nuevos_activos_por_hold": {
+        "min": 0.0,
+        "media": 0.447561790247161,
+        "mediana": 0.0,
+        "max": 42.0,
+        "suma": 670.0
+      },
+      "n_hold_composicion_vista_en_fit_decimales_10": 368,
+      "n_hold_composicion_vista_en_fit_decimales_12": 368
+    },
+    {
+      "fold": 2,
+      "fit": 5986,
+      "hold": 1497,
+      "triples_soporte_fit": 7831,
+      "triples_soporte_global": 8399,
+      "triples_globales_ausentes_en_fit": 568,
+      "hold_con_algun_triple_no_visto_en_fit": 291,
+      "hold_sin_triples_nuevos": 1206,
+      "fraccion_hold_con_triples_nuevos": 0.19438877755511022,
+      "masa_l2_en_triples_nuevos": {
+        "min": 0.0,
+        "media": 0.028123877820179475,
+        "mediana": 0.0,
+        "max": 0.75,
+        "suma": 42.101445096808675
+      },
+      "n_triples_nuevos_activos_por_hold": {
+        "min": 0.0,
+        "media": 0.4241816967267869,
+        "mediana": 0.0,
+        "max": 9.0,
+        "suma": 635.0
+      },
+      "n_hold_composicion_vista_en_fit_decimales_10": 364,
+      "n_hold_composicion_vista_en_fit_decimales_12": 364
+    },
+    {
+      "fold": 3,
+      "fit": 5986,
+      "hold": 1497,
+      "triples_soporte_fit": 7876,
+      "triples_soporte_global": 8399,
+      "triples_globales_ausentes_en_fit": 523,
+      "hold_con_algun_triple_no_visto_en_fit": 282,
+      "hold_sin_triples_nuevos": 1215,
+      "fraccion_hold_con_triples_nuevos": 0.18837675350701402,
+      "masa_l2_en_triples_nuevos": {
+        "min": 0.0,
+        "media": 0.024781932310882573,
+        "mediana": 0.0,
+        "max": 0.75,
+        "suma": 37.09855266939121
+      },
+      "n_triples_nuevos_activos_por_hold": {
+        "min": 0.0,
+        "media": 0.3760855043420174,
+        "mediana": 0.0,
+        "max": 9.0,
+        "suma": 563.0
+      },
+      "n_hold_composicion_vista_en_fit_decimales_10": 377,
+      "n_hold_composicion_vista_en_fit_decimales_12": 377
+    },
+    {
+      "fold": 4,
+      "fit": 5987,
+      "hold": 1496,
+      "triples_soporte_fit": 7749,
+      "triples_soporte_global": 8399,
+      "triples_globales_ausentes_en_fit": 650,
+      "hold_con_algun_triple_no_visto_en_fit": 304,
+      "hold_sin_triples_nuevos": 1192,
+      "fraccion_hold_con_triples_nuevos": 0.20320855614973263,
+      "masa_l2_en_triples_nuevos": {
+        "min": 0.0,
+        "media": 0.027887339379633037,
+        "mediana": 0.0,
+        "max": 0.75,
+        "suma": 41.71945971193102
+      },
+      "n_triples_nuevos_activos_por_hold": {
+        "min": 0.0,
+        "media": 0.46858288770053474,
+        "mediana": 0.0,
+        "max": 27.0,
+        "suma": 701.0
+      },
+      "n_hold_composicion_vista_en_fit_decimales_10": 383,
+      "n_hold_composicion_vista_en_fit_decimales_12": 383
+    },
+    {
+      "fold": 5,
+      "fit": 5987,
+      "hold": 1496,
+      "triples_soporte_fit": 7716,
+      "triples_soporte_global": 8399,
+      "triples_globales_ausentes_en_fit": 683,
+      "hold_con_algun_triple_no_visto_en_fit": 317,
+      "hold_sin_triples_nuevos": 1179,
+      "fraccion_hold_con_triples_nuevos": 0.21189839572192512,
+      "masa_l2_en_triples_nuevos": {
+        "min": 0.0,
+        "media": 0.030096904021840763,
+        "mediana": 0.0,
+        "max": 0.8641975308641977,
+        "suma": 45.02496841667378
+      },
+      "n_triples_nuevos_activos_por_hold": {
+        "min": 0.0,
+        "media": 0.5127005347593583,
+        "mediana": 0.0,
+        "max": 15.0,
+        "suma": 767.0
+      },
+      "n_hold_composicion_vista_en_fit_decimales_10": 380,
+      "n_hold_composicion_vista_en_fit_decimales_12": 380
+    }
+  ],
+  "dictamen": "DIAGNOSTICO_ESTRUCTURAL_NO_ESTIMA_SESGO_DE_METRICAS; EL SOPORTE GLOBAL INCLUYE INFORMACION_DE_COMPOSICIONES_HOLD SI HAY TRIPLES AUSENTES_EN_FIT",
+  "limitaciones": [
+    "El soporte reconstruido por FIT es un diagnostico contrafactual de representacion; no es un reentrenamiento OOF.",
+    "El criterio de soporte se evalua por composicion de elementos, no por informacion estructural cristalografica.",
+    "Cruces composicionales redondeados no demuestran que los registros completos sean identicos.",
+    "No demuestra por si solo fuga de etiquetas ni cuantifica el sesgo de accuracy/AUC.",
+    "No verifica la cronologia original ni realiza validacion VAL/TEST."
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "tipo": "H2B2A7_PHI3_ETAPA_F3A_HELSTROM_CODIGO_ESTATICO",
+  "fecha_utc": "2026-11-26T03:41:52.378776+00:00",
+  "alcance": "Solo lectura: SHA notebook y celda167, AST y fuente de 7 funciones; no se ejecuta codigo historico, no hay eigsh ni entrenamientos, no NPY ni VAL/TEST.",
+  "fuentes_sha256": {
+    "notebook": "da4c720fa3af1ce13d88184a703aa214cc7d243961e56e12617af9631532a9fd",
+    "celda167": "496fcbaf2ce141d5d446afc7923d4416a378889263ff2c7647c43af3d14a41ef",
+    "script_auditor": "2a5b8e9e4d853b7ae551885debbddc8ed703cf8475183691c8f8427532b87cfe"
+  },
+  "celda_indice_0": 167,
+  "n_lineas_celda": 6962,
+  "observaciones": [
+    "La extraccion AST no demuestra por si sola el efecto cuantitativo del soporte global sobre las puntuaciones.",
+    "Revisar primero project_modes_BWS y sign_score_BWS para identificar divisiones, normalizaciones y cualquier dependencia de la norma total de HOLD.",
+    "Una coordenada no observada en FIT es ortogonal al rango no nulo del operador Helstrom ideal construido solo con FIT; analizar autovalores casi cero y cualquier normalizacion posterior.",
+    "F2 detecto composiciones repetidas entre FIT y HOLD. Ello es una cuestion distinta de la sensibilidad al soporte F1 y requiere validacion agrupada para inferencias inductivas."
+  ],
+  "dictamen": "FUENTE_F3A_EXTRAIDA_Y_AUDITADA_ESTATICAMENTE; PENDIENTE_CONCLUSION_MATEMATICA_F3B",
+  "funciones": [
+    {
+      "nombre": "make_helstrom_operator_BWS",
+      "linea_1_basada": 606,
+      "ultima_linea_1_basada": 802,
+      "fuente_sha256": "c199ded40c8171867df5d5e82c7ce0e06dde3ad4b40074526eb21a97f1e063c1",
+      "codigo_fuente_exactamente_extraido": "def make_helstrom_operator_BWS(\n    X,\n    y,\n    sample_weights=None,\n):\n\n    y = np.asarray(\n        y,\n        dtype=int\n    )\n\n\n    mask_AFM = (\n        y == 0\n    )\n\n\n    mask_FM = (\n        y == 1\n    )\n\n\n    X_AFM = X[\n        mask_AFM\n    ]\n\n\n    X_FM = X[\n        mask_FM\n    ]\n\n\n    if sample_weights is None:\n\n        weights = np.ones(\n            len(y),\n            dtype=np.float64\n        )\n\n    else:\n\n        weights = np.asarray(\n            sample_weights,\n            dtype=np.float64\n        )\n\n\n    w_AFM = weights[\n        mask_AFM\n    ]\n\n\n    w_FM = weights[\n        mask_FM\n    ]\n\n\n    sum_AFM = float(\n        np.sum(\n            w_AFM\n        )\n    )\n\n\n    sum_FM = float(\n        np.sum(\n            w_FM\n        )\n    )\n\n\n    if (\n        sum_AFM <= 0\n        or\n        sum_FM <= 0\n    ):\n\n        raise RuntimeError(\n            \"Invalid weighted class density.\"\n        )\n\n\n    dimension = X.shape[1]\n\n\n    # ----------------------------------------------------------------------------------------------\n    # Delta =\n    #\n    # eta rho_FM\n    #\n    # -\n    #\n    # (1-eta) rho_AFM\n    # ----------------------------------------------------------------------------------------------\n\n    def matvec(v):\n\n        v = np.asarray(\n            v,\n            dtype=np.complex128\n        )\n\n\n        # <psi|v>\n        inner_FM = (\n\n            X_FM.conjugate()\n\n            @\n\n            v\n        )\n\n\n        rho_FM_v = (\n\n            X_FM.T\n\n            @\n\n            (\n                w_FM\n\n                *\n\n                inner_FM\n            )\n        ) / sum_FM\n\n\n        inner_AFM = (\n\n            X_AFM.conjugate()\n\n            @\n\n            v\n        )\n\n\n        rho_AFM_v = (\n\n            X_AFM.T\n\n            @\n\n            (\n                w_AFM\n\n                *\n\n                inner_AFM\n            )\n        ) / sum_AFM\n\n\n        result = (\n\n            ETA_BWS\n\n            *\n\n            rho_FM_v\n\n            -\n\n            (\n                1.0\n                -\n                ETA_BWS\n            )\n\n            *\n\n            rho_AFM_v\n        )\n\n\n        return np.asarray(\n            result,\n            dtype=np.complex128\n        ).reshape(-1)\n\n\n    return LinearOperator(\n\n        shape=(\n            dimension,\n            dimension\n        ),\n\n        matvec=matvec,\n\n        rmatvec=matvec,\n\n        dtype=np.complex128,\n    )",
+      "llamadas_detectadas": [
+        "LinearOperator",
+        "RuntimeError",
+        "X_AFM.conjugate",
+        "X_FM.conjugate",
+        "float",
+        "len",
+        "np.asarray",
+        "np.ones",
+        "np.sum"
+      ],
+      "posibles_operaciones_de_normalizacion": [
+        "np.sum"
+      ],
+      "operaciones_division_y_producto_matricial": [
+        {
+          "tipo": "producto_matricial",
+          "linea": 712,
+          "expresion": "X_FM.conjugate()\n\n            @\n\n            v"
+        },
+        {
+          "tipo": "division",
+          "linea": 720,
+          "expresion": "(\n\n            X_FM.T\n\n            @\n\n            (\n                w_FM\n\n                *\n\n                inner_FM\n            )\n        ) / sum_FM"
+        },
+        {
+          "tipo": "producto_matricial",
+          "linea": 722,
+          "expresion": "X_FM.T\n\n            @\n\n            (\n                w_FM\n\n                *\n\n                inner_FM\n            )"
+        },
+        {
+          "tipo": "producto_matricial",
+          "linea": 738,
+          "expresion": "X_AFM.conjugate()\n\n            @\n\n            v"
+        },
+        {
+          "tipo": "division",
+          "linea": 746,
+          "expresion": "(\n\n            X_AFM.T\n\n            @\n\n            (\n                w_AFM\n\n                *\n\n                inner_AFM\n            )\n        ) / sum_AFM"
+        },
+        {
+          "tipo": "producto_matricial",
+          "linea": 748,
+          "expresion": "X_AFM.T\n\n            @\n\n            (\n                w_AFM\n\n                *\n\n                inner_AFM\n            )"
+        }
+      ]
+    },
+    {
+      "nombre": "safe_eigsh_BWS",
+      "linea_1_basada": 809,
+      "ultima_linea_1_basada": 904,
+      "fuente_sha256": "7ef26d45aafe046d08892167382f3d395b26f33d6439b460ab65e561ab27a328",
+      "codigo_fuente_exactamente_extraido": "def safe_eigsh_BWS(\n    operator,\n    k,\n    which,\n    seed,\n):\n\n    rng = np.random.default_rng(\n        seed\n    )\n\n\n    v0 = (\n\n        rng.normal(\n            size=operator.shape[0]\n        )\n\n        +\n\n        1j\n\n        *\n\n        rng.normal(\n            size=operator.shape[0]\n        )\n    )\n\n\n    v0 /= np.linalg.norm(\n        v0\n    )\n\n\n    try:\n\n        values, vectors = eigsh(\n\n            operator,\n\n            k=k,\n\n            which=which,\n\n            tol=EIG_TOL_BWS,\n\n            maxiter=EIG_MAXITER_BWS,\n\n            v0=v0,\n        )\n\n\n    except ArpackNoConvergence as error:\n\n        print(\n            \"\\nARPACK partial convergence.\"\n        )\n\n\n        if (\n            error.eigenvalues is None\n            or\n            len(\n                error.eigenvalues\n            )\n            <\n            max(\n                8,\n                int(\n                    0.75\n                    *\n                    k\n                )\n            )\n        ):\n\n            raise\n\n\n        values = error.eigenvalues\n\n        vectors = error.eigenvectors\n\n\n    return (\n\n        np.real(\n            values\n        ),\n\n        np.asarray(\n            vectors,\n            dtype=np.complex128\n        ),\n    )",
+      "llamadas_detectadas": [
+        "eigsh",
+        "int",
+        "len",
+        "max",
+        "np.asarray",
+        "np.linalg.norm",
+        "np.random.default_rng",
+        "np.real",
+        "print",
+        "rng.normal"
+      ],
+      "posibles_operaciones_de_normalizacion": [
+        "np.linalg.norm",
+        "rng.normal"
+      ],
+      "operaciones_division_y_producto_matricial": []
+    },
+    {
+      "nombre": "fit_helstrom_BWS",
+      "linea_1_basada": 911,
+      "ultima_linea_1_basada": 1052,
+      "fuente_sha256": "7d5750a8d897671e0bd181d871bb59a75aa3410101f62a98b7ad796690b56f52",
+      "codigo_fuente_exactamente_extraido": "def fit_helstrom_BWS(\n    X,\n    y,\n    r_plus,\n    r_minus,\n    weights=None,\n    seed=42,\n):\n\n    operator = make_helstrom_operator_BWS(\n\n        X,\n\n        y,\n\n        sample_weights=weights,\n    )\n\n\n    # ----------------------------------------------------------------------------------------------\n    # Positive side\n    # ----------------------------------------------------------------------------------------------\n\n    values_plus, Vplus = safe_eigsh_BWS(\n\n        operator,\n\n        k=r_plus,\n\n        which=\"LA\",\n\n        seed=seed + 100,\n    )\n\n\n    order_plus = np.argsort(\n        values_plus\n    )[::-1]\n\n\n    values_plus = values_plus[\n        order_plus\n    ]\n\n\n    Vplus = Vplus[\n        :,\n        order_plus\n    ]\n\n\n    # ----------------------------------------------------------------------------------------------\n    # Negative side\n    # ----------------------------------------------------------------------------------------------\n\n    values_minus, Vminus = safe_eigsh_BWS(\n\n        operator,\n\n        k=r_minus,\n\n        which=\"SA\",\n\n        seed=seed + 200,\n    )\n\n\n    order_minus = np.argsort(\n        values_minus\n    )\n\n\n    values_minus = values_minus[\n        order_minus\n    ]\n\n\n    Vminus = Vminus[\n        :,\n        order_minus\n    ]\n\n\n    # ----------------------------------------------------------------------------------------------\n    # Diagnostics\n    # ----------------------------------------------------------------------------------------------\n\n    n_wrong_plus = int(\n\n        np.sum(\n            values_plus\n            <=\n            0\n        )\n    )\n\n\n    n_wrong_minus = int(\n\n        np.sum(\n            values_minus\n            >=\n            0\n        )\n    )\n\n\n    if (\n        n_wrong_plus > 0\n        or\n        n_wrong_minus > 0\n    ):\n\n        print(\n            \"\\nWARNING:\"\n        )\n\n        print(\n            \" non-positive values inside Vplus:\",\n            n_wrong_plus\n        )\n\n        print(\n            \" non-negative values inside Vminus:\",\n            n_wrong_minus\n        )\n\n\n    return {\n\n        \"values_plus\":\n            values_plus,\n\n        \"values_minus\":\n            values_minus,\n\n        \"Vplus\":\n            Vplus,\n\n        \"Vminus\":\n            Vminus,\n    }",
+      "llamadas_detectadas": [
+        "int",
+        "make_helstrom_operator_BWS",
+        "np.argsort",
+        "np.sum",
+        "print",
+        "safe_eigsh_BWS"
+      ],
+      "posibles_operaciones_de_normalizacion": [
+        "np.sum"
+      ],
+      "operaciones_division_y_producto_matricial": []
+    },
+    {
+      "nombre": "project_modes_BWS",
+      "linea_1_basada": 1059,
+      "ultima_linea_1_basada": 1103,
+      "fuente_sha256": "b2bdb0bd45152fad556d6d814c87f6be6f778f6fa772552b739ed9eadc589178",
+      "codigo_fuente_exactamente_extraido": "def project_modes_BWS(\n    X,\n    model,\n):\n\n    Cp = (\n\n        X\n\n        @\n\n        np.conjugate(\n            model[\n                \"Vplus\"\n            ]\n        )\n    )\n\n\n    Cm = (\n\n        X\n\n        @\n\n        np.conjugate(\n            model[\n                \"Vminus\"\n            ]\n        )\n    )\n\n\n    return (\n\n        np.asarray(\n            Cp,\n            dtype=np.complex64\n        ),\n\n        np.asarray(\n            Cm,\n            dtype=np.complex64\n        ),\n    )",
+      "llamadas_detectadas": [
+        "np.asarray",
+        "np.conjugate"
+      ],
+      "posibles_operaciones_de_normalizacion": [],
+      "operaciones_division_y_producto_matricial": [
+        {
+          "tipo": "producto_matricial",
+          "linea": 1066,
+          "expresion": "X\n\n        @\n\n        np.conjugate(\n            model[\n                \"Vplus\"\n            ]\n        )"
+        },
+        {
+          "tipo": "producto_matricial",
+          "linea": 1080,
+          "expresion": "X\n\n        @\n\n        np.conjugate(\n            model[\n                \"Vminus\"\n            ]\n        )"
+        }
+      ]
+    },
+    {
+      "nombre": "sign_score_BWS",
+      "linea_1_basada": 1110,
+      "ultima_linea_1_basada": 1173,
+      "fuente_sha256": "b001c9a30dc57e360250b151b883284324684695385aecc29a3e55cbb14de6cb",
+      "codigo_fuente_exactamente_extraido": "def sign_score_BWS(\n    Cp,\n    Cm,\n):\n\n    P_plus = np.sum(\n\n        np.abs(\n            Cp\n        ) ** 2,\n\n        axis=1\n    )\n\n\n    P_minus = np.sum(\n\n        np.abs(\n            Cm\n        ) ** 2,\n\n        axis=1\n    )\n\n\n    # ==============================================================================================\n    # CORRECT SCORE\n    #\n    #               1     1\n    #   P(FM) =     -  +  - (P+ - P-)\n    #               2     2\n    #\n    # ==============================================================================================\n\n    score = (\n\n        0.5\n\n        +\n\n        0.5\n\n        *\n\n        (\n            P_plus\n            -\n            P_minus\n        )\n    )\n\n\n    return np.clip(\n\n        np.real(\n            score\n        ),\n\n        1e-7,\n\n        1.0\n        -\n        1e-7,\n    )",
+      "llamadas_detectadas": [
+        "np.abs",
+        "np.clip",
+        "np.real",
+        "np.sum"
+      ],
+      "posibles_operaciones_de_normalizacion": [
+        "np.clip",
+        "np.sum"
+      ],
+      "operaciones_division_y_producto_matricial": []
+    },
+    {
+      "nombre": "score_helstrom_BWS",
+      "linea_1_basada": 1176,
+      "ultima_linea_1_basada": 1194,
+      "fuente_sha256": "0a36e6bed7f390ac87abf01d0ced04290c87955676d7c0662e2e793e8c325d88",
+      "codigo_fuente_exactamente_extraido": "def score_helstrom_BWS(\n    X,\n    model,\n):\n\n    Cp, Cm = project_modes_BWS(\n\n        X,\n\n        model,\n    )\n\n\n    return sign_score_BWS(\n\n        Cp,\n\n        Cm,\n    )",
+      "llamadas_detectadas": [
+        "project_modes_BWS",
+        "sign_score_BWS"
+      ],
+      "posibles_operaciones_de_normalizacion": [],
+      "operaciones_division_y_producto_matricial": []
+    },
+    {
+      "nombre": "oof_difficulty_BWS",
+      "linea_1_basada": 1201,
+      "ultima_linea_1_basada": 1298,
+      "fuente_sha256": "82f4adabbbf3baa6842d697c27b637013bad0f637e4fa13b8efd3674f326fffa",
+      "codigo_fuente_exactamente_extraido": "def oof_difficulty_BWS(\n    X,\n    y,\n    folds,\n    r_plus,\n    r_minus,\n    seed,\n):\n\n    y = np.asarray(\n        y,\n        dtype=int\n    )\n\n\n    score_oof = np.zeros(\n\n        len(y),\n\n        dtype=np.float64\n    )\n\n\n    splitter = StratifiedKFold(\n\n        n_splits=folds,\n\n        shuffle=True,\n\n        random_state=seed,\n    )\n\n\n    for fold, (\n\n        idx_fit,\n\n        idx_hold\n\n    ) in enumerate(\n\n        splitter.split(\n\n            np.zeros(\n                len(y)\n            ),\n\n            y\n        ),\n\n        start=1\n    ):\n\n\n        model = fit_helstrom_BWS(\n\n            X[\n                idx_fit\n            ],\n\n            y[\n                idx_fit\n            ],\n\n            r_plus=r_plus,\n\n            r_minus=r_minus,\n\n            weights=None,\n\n            seed=(\n                seed\n                +\n                1000\n                *\n                fold\n            ),\n        )\n\n\n        score_oof[\n            idx_hold\n        ] = score_helstrom_BWS(\n\n            X[\n                idx_hold\n            ],\n\n            model,\n        )\n\n\n        del model\n\n        gc.collect()\n\n\n    return score_oof",
+      "llamadas_detectadas": [
+        "StratifiedKFold",
+        "enumerate",
+        "fit_helstrom_BWS",
+        "gc.collect",
+        "len",
+        "np.asarray",
+        "np.zeros",
+        "score_helstrom_BWS",
+        "splitter.split"
+      ],
+      "posibles_operaciones_de_normalizacion": [],
+      "operaciones_division_y_producto_matricial": []
+    }
+  ],
+  "constantes_historicas_literales": {
+    "SEED_BWS": {
+      "valor_literal": 42,
+      "linea": 123
+    },
+    "ETA_BWS": {
+      "valor_literal": 0.5,
+      "linea": 136
+    },
+    "THRESHOLD_BWS": {
+      "valor_literal": 0.5,
+      "linea": 138
+    },
+    "DIFF_INNER_FOLDS_BWS": {
+      "valor_literal": 3,
+      "linea": 163
+    },
+    "DIFF_RPLUS_SCREEN_BWS": {
+      "valor_literal": 64,
+      "linea": 165
+    },
+    "DIFF_RMINUS_SCREEN_BWS": {
+      "valor_literal": 48,
+      "linea": 166
+    },
+    "DIFF_RPLUS_CONFIRM_BWS": {
+      "valor_literal": 96,
+      "linea": 168
+    },
+    "DIFF_RMINUS_CONFIRM_BWS": {
+      "valor_literal": 64,
+      "linea": 169
+    }
+  }
+}

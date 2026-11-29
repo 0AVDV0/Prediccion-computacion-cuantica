@@ -1,0 +1,395 @@
+{
+  "tipo": "H2B2A7_F4C_CONSOLIDACION_OOF_AGRUPADO_FIT_ONLY",
+  "fecha_utc": "2026-11-28T16:52:06.551474+00:00",
+  "alcance": "Consolida F4B folds 1..5 y compara E3 en los mismos índices; sin eigsh ni entrenamiento",
+  "fuentes_sha256": {
+    "f4a_json": "1e4bd9a0c32c4ac61f3193a54e92978dab4ae1e1a23ba2ddd88f0c63605b5208",
+    "f4a_npz": "9b0605027e0b535bb86825428ae851ad0cbfaaae2f0b6634845330be51fb8b12",
+    "e3_csv": "9ea5cde08f1493612265ad9a1ad6a02e40d41e58ad5437e901a83635ff933b88",
+    "script_f4b": "8977fcefe70990902d7ed40d14c90bb83a50225520c45cdcd99d6618344dfaf9"
+  },
+  "protocolo": {
+    "n_folds": 5,
+    "n_train": 7483,
+    "particion": "StratifiedGroupKFold agrupado por fracciones a 12 decimales",
+    "r_plus": 96,
+    "r_minus": 64,
+    "weights": null,
+    "umbral": 0.5,
+    "representacion": "Phi3 FIT-only sin renormalizar HOLD"
+  },
+  "por_fold": [
+    {
+      "fold": 1,
+      "n_fit": 5986,
+      "n_hold": 1497,
+      "metricas": {
+        "n": 1497,
+        "afm": 629,
+        "fm": 868,
+        "accuracy": 0.7875751503006012,
+        "balanced_accuracy": 0.7820190412695156,
+        "roc_auc": 0.8677166594623901,
+        "matriz_confusion_orden_real_0_1_pred_0_1": [
+          [
+            470,
+            159
+          ],
+          [
+            159,
+            709
+          ]
+        ],
+        "aciertos": 1179
+      },
+      "metricas_sensibilidad_renorm": {
+        "n": 1497,
+        "afm": 629,
+        "fm": 868,
+        "accuracy": 0.7875751503006012,
+        "balanced_accuracy": 0.7820190412695156,
+        "roc_auc": 0.8687020579809954,
+        "matriz_confusion_orden_real_0_1_pred_0_1": [
+          [
+            470,
+            159
+          ],
+          [
+            159,
+            709
+          ]
+        ],
+        "aciertos": 1179
+      },
+      "modo": {
+        "n_plus": 96,
+        "n_minus": 64,
+        "autovalor_positivo_min": 0.0005062605152543639,
+        "autovalor_negativo_max": -0.0009460625398927382,
+        "n_autovalores_abs_menor_1e_minus_10": 0,
+        "error_ortogonalidad_plus": 7.177616916648447e-14,
+        "error_ortogonalidad_minus": 5.797060468103376e-14,
+        "error_ortogonalidad_cruzada": 3.114865982640413e-09
+      },
+      "n_hold_masa_excluida": 354,
+      "sha256_json": "9dd3c0b2820a07a8752e99aa9c4f43db0a3e4be118f10bfd6dfb7a4e42725a27",
+      "sha256_csv": "092f572d273e2ffef6b29ade13665a687e9b76c4148d61e8383b3261e8528357",
+      "sha256_npz": "902a7e7d3cd9aeac4f2e302fdb0832ad49d187b85634c538747ec800a70fa896",
+      "sha256_preflight": "1b954b8941fd7d6476fef0a162e257c6d6de3fb5415f40177c867c44bf985533"
+    },
+    {
+      "fold": 2,
+      "n_fit": 5987,
+      "n_hold": 1496,
+      "metricas": {
+        "n": 1496,
+        "afm": 629,
+        "fm": 867,
+        "accuracy": 0.8155080213903744,
+        "balanced_accuracy": 0.812462982013155,
+        "roc_auc": 0.889986668940465,
+        "matriz_confusion_orden_real_0_1_pred_0_1": [
+          [
+            499,
+            130
+          ],
+          [
+            146,
+            721
+          ]
+        ],
+        "aciertos": 1220
+      },
+      "metricas_sensibilidad_renorm": {
+        "n": 1496,
+        "afm": 629,
+        "fm": 867,
+        "accuracy": 0.8155080213903744,
+        "balanced_accuracy": 0.812462982013155,
+        "roc_auc": 0.8900343453569588,
+        "matriz_confusion_orden_real_0_1_pred_0_1": [
+          [
+            499,
+            130
+          ],
+          [
+            146,
+            721
+          ]
+        ],
+        "aciertos": 1220
+      },
+      "modo": {
+        "n_plus": 96,
+        "n_minus": 64,
+        "autovalor_positivo_min": 0.0005371095537889918,
+        "autovalor_negativo_max": -0.0009308076489412609,
+        "n_autovalores_abs_menor_1e_minus_10": 0,
+        "error_ortogonalidad_plus": 9.744973277416269e-14,
+        "error_ortogonalidad_minus": 5.506200650544835e-14,
+        "error_ortogonalidad_cruzada": 1.9552573033292664e-07
+      },
+      "n_hold_masa_excluida": 320,
+      "sha256_json": "8255a9adef7e2ecccd87f021e1b0af1c0d2ad53d047b24ada72c6dc7a62ea6f9",
+      "sha256_csv": "69f9cf3f4533d7ca9781bdf16da53f53302fdaef5822225e5469a1f041e4f50a",
+      "sha256_npz": "44f97384bee79a68346539b082da392db3acaaadbf2db21a316ea144f552d795",
+      "sha256_preflight": "e1e604cfd170e88cdf3092b111c6c4a505d2720e736ea62365a37a2a430f9f90"
+    },
+    {
+      "fold": 3,
+      "n_fit": 5985,
+      "n_hold": 1498,
+      "metricas": {
+        "n": 1498,
+        "afm": 629,
+        "fm": 869,
+        "accuracy": 0.7757009345794392,
+        "balanced_accuracy": 0.771987244809285,
+        "roc_auc": 0.8610073893022516,
+        "matriz_confusion_orden_real_0_1_pred_0_1": [
+          [
+            471,
+            158
+          ],
+          [
+            178,
+            691
+          ]
+        ],
+        "aciertos": 1162
+      },
+      "metricas_sensibilidad_renorm": {
+        "n": 1498,
+        "afm": 629,
+        "fm": 869,
+        "accuracy": 0.7757009345794392,
+        "balanced_accuracy": 0.771987244809285,
+        "roc_auc": 0.8623355976297153,
+        "matriz_confusion_orden_real_0_1_pred_0_1": [
+          [
+            471,
+            158
+          ],
+          [
+            178,
+            691
+          ]
+        ],
+        "aciertos": 1162
+      },
+      "modo": {
+        "n_plus": 96,
+        "n_minus": 64,
+        "autovalor_positivo_min": 0.0005101281863345583,
+        "autovalor_negativo_max": -0.0009390576830884245,
+        "n_autovalores_abs_menor_1e_minus_10": 0,
+        "error_ortogonalidad_plus": 1.0632261413978965e-13,
+        "error_ortogonalidad_minus": 1.0375607397352213e-13,
+        "error_ortogonalidad_cruzada": 1.3557677182392834e-07
+      },
+      "n_hold_masa_excluida": 331,
+      "sha256_json": "d5c61b9413067d6e0dac50838845d77aa4baede2e5dd6978a5d03c6b30826bba",
+      "sha256_csv": "b435fd6a460235b2798a4f971dfb43339a344ab365c5a0b0c9a25f2968185c75",
+      "sha256_npz": "1a606d5cf78938b5acb225e98f168ecae958a936175d4c65dbc39733fc2b11ae",
+      "sha256_preflight": "a2969b0eb6bf1bc4e7107df4149397664ea57922ec5c34f225dd5240cebbfc44"
+    },
+    {
+      "fold": 4,
+      "n_fit": 5987,
+      "n_hold": 1496,
+      "metricas": {
+        "n": 1496,
+        "afm": 628,
+        "fm": 868,
+        "accuracy": 0.7914438502673797,
+        "balanced_accuracy": 0.7832927294608001,
+        "roc_auc": 0.8780948222724471,
+        "matriz_confusion_orden_real_0_1_pred_0_1": [
+          [
+            460,
+            168
+          ],
+          [
+            144,
+            724
+          ]
+        ],
+        "aciertos": 1184
+      },
+      "metricas_sensibilidad_renorm": {
+        "n": 1496,
+        "afm": 628,
+        "fm": 868,
+        "accuracy": 0.7914438502673797,
+        "balanced_accuracy": 0.7832927294608001,
+        "roc_auc": 0.8779682409228331,
+        "matriz_confusion_orden_real_0_1_pred_0_1": [
+          [
+            460,
+            168
+          ],
+          [
+            144,
+            724
+          ]
+        ],
+        "aciertos": 1184
+      },
+      "modo": {
+        "n_plus": 96,
+        "n_minus": 64,
+        "autovalor_positivo_min": 0.0005376335978375568,
+        "autovalor_negativo_max": -0.0009550362421916977,
+        "n_autovalores_abs_menor_1e_minus_10": 0,
+        "error_ortogonalidad_plus": 7.776321396645572e-14,
+        "error_ortogonalidad_minus": 5.306480199263009e-14,
+        "error_ortogonalidad_cruzada": 7.195321093613948e-08
+      },
+      "n_hold_masa_excluida": 354,
+      "sha256_json": "2aa2e7e648976d7e82dcf4136a5470a8679dce37c3216420c6e1af27eaab2456",
+      "sha256_csv": "63e491d47c7bc83a70114db1a5941e0da611b93b56bfcb45998c0602705efc7c",
+      "sha256_npz": "b103044ef8d31871d633065adf305474ae6c9cae04face73397bd928e27e9816",
+      "sha256_preflight": "99983f88ad105785bc12536df49ab1079bcce6b38274e90fac3c1cd2c581e694"
+    },
+    {
+      "fold": 5,
+      "n_fit": 5987,
+      "n_hold": 1496,
+      "metricas": {
+        "n": 1496,
+        "afm": 629,
+        "fm": 867,
+        "accuracy": 0.7941176470588235,
+        "balanced_accuracy": 0.7911717946320023,
+        "roc_auc": 0.8762943688650997,
+        "matriz_confusion_orden_real_0_1_pred_0_1": [
+          [
+            486,
+            143
+          ],
+          [
+            165,
+            702
+          ]
+        ],
+        "aciertos": 1188
+      },
+      "metricas_sensibilidad_renorm": {
+        "n": 1496,
+        "afm": 629,
+        "fm": 867,
+        "accuracy": 0.7941176470588235,
+        "balanced_accuracy": 0.7911717946320023,
+        "roc_auc": 0.8762081845737454,
+        "matriz_confusion_orden_real_0_1_pred_0_1": [
+          [
+            486,
+            143
+          ],
+          [
+            165,
+            702
+          ]
+        ],
+        "aciertos": 1188
+      },
+      "modo": {
+        "n_plus": 96,
+        "n_minus": 64,
+        "autovalor_positivo_min": 0.0005230595318393661,
+        "autovalor_negativo_max": -0.0009578461721285415,
+        "n_autovalores_abs_menor_1e_minus_10": 0,
+        "error_ortogonalidad_plus": 9.605672433952791e-14,
+        "error_ortogonalidad_minus": 5.243225302585797e-14,
+        "error_ortogonalidad_cruzada": 1.004720191105391e-07
+      },
+      "n_hold_masa_excluida": 359,
+      "sha256_json": "f9ba66b871ada533a9bf8c846eca8f05dd83777e4d97a7a12007f56ed303fdeb",
+      "sha256_csv": "07af2b3acbf8cb1f2fc2d0782423b06933e8a4f091fc83a306e3979066ffb200",
+      "sha256_npz": "aa74a6bab3dd13bc6935a56fae083eaf4385769019ebb9be109c9365440c763a",
+      "sha256_preflight": "c2def9342092546d3dbc58d7fbc2756b4de3801ca4bab512c3aa5c1214a5a187"
+    }
+  ],
+  "global": {
+    "n": 7483,
+    "indices_unicos": 7483,
+    "n_masa_excluida_mayor_1e_minus_8": 1718,
+    "agrupado_fit_only_sin_renorm": {
+      "n": 7483,
+      "afm": 3144,
+      "fm": 4339,
+      "accuracy": 0.7928638246692503,
+      "balanced_accuracy": 0.7881876577136064,
+      "roc_auc": 0.8746036817972036,
+      "matriz_confusion_orden_real_0_1_pred_0_1": [
+        [
+          2386,
+          758
+        ],
+        [
+          792,
+          3547
+        ]
+      ],
+      "aciertos": 5933
+    },
+    "historico_e3": {
+      "n": 7483,
+      "afm": 3144,
+      "fm": 4339,
+      "accuracy": 0.798342910597354,
+      "balanced_accuracy": 0.7943576207155998,
+      "roc_auc": 0.8857203102578132,
+      "matriz_confusion_orden_real_0_1_pred_0_1": [
+        [
+          2419,
+          725
+        ],
+        [
+          784,
+          3555
+        ]
+      ],
+      "aciertos": 5974
+    },
+    "agrupado_fit_only_con_renorm_sensibilidad": {
+      "n": 7483,
+      "afm": 3144,
+      "fm": 4339,
+      "accuracy": 0.7928638246692503,
+      "balanced_accuracy": 0.7881876577136064,
+      "roc_auc": 0.8750627115920637,
+      "matriz_confusion_orden_real_0_1_pred_0_1": [
+        [
+          2386,
+          758
+        ],
+        [
+          792,
+          3547
+        ]
+      ],
+      "aciertos": 5933
+    },
+    "deltas_agrupado_menos_historico": {
+      "accuracy": -0.005479085928103644,
+      "balanced_accuracy": -0.0061699630019933505,
+      "roc_auc": -0.011116628460609568
+    },
+    "comparacion_individual_con_e3": {
+      "n_decisiones_distintas": 271,
+      "mae_scores": 0.025565395807018738,
+      "max_error_score": 0.452512264251709
+    }
+  },
+  "limites": [
+    "La diferencia entre E3 y F4-C no es efecto causal aislado: cambian tanto particiones como soporte",
+    "El AUC global se calcula sobre las 7483 puntuaciones combinadas, no como promedio de AUC por fold",
+    "Se agrupa por composicion redondeada a 12 decimales, no por familia/estructura cristalina",
+    "Las matrices del modelo se verifican por SHA, signo y ortogonalidad; no se calculan residuales eigsh contra operador",
+    "No se realizó validación independiente VAL/TEST ni se demuestra cronología histórica"
+  ],
+  "dictamen": "F4C_OOF_AGRUPADO_RECALCULADO_DESDE_CSV_CON_INTEGRIDAD_F4A_F4B_E3",
+  "csv_consolidado_sha256": "00355c00034e0cd55cce61617b163ef8812f3da003bc80688c11b9ff4413d1d7",
+  "script_consolidador_sha256": "2ff1adcae5a6ada0f0854f462ffc83ca588cc785cc2ba297b268e9aa003ea289"
+}
