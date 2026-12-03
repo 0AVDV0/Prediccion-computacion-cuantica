@@ -1,0 +1,166 @@
+{
+  "tipo": "H2B2A7_F5_RESUMEN_PUBLICO_AGREGADO",
+  "fecha_corte": "2026-12-03",
+  "alcance": "Auditorias F5A-F5D estaticas y cotejo de vectores TRAIN; sin reejectar notebook, sin nuevos ajustes, sin consultar VAL/TEST",
+  "fuentes": {
+    "notebook_sha256": "da4c720fa3af1ce13d88184a703aa214cc7d243961e56e12617af9631532a9fd",
+    "celda_166_sha256": "a8f92ce134d5a05c1eef5bdfe20d8dabb9976fdca3d789f28124ed7519bd14ef",
+    "celda_167_sha256": "496fcbaf2ce141d5d446afc7923d4416a378889263ff2c7647c43af3d14a41ef",
+    "celda_168_sha256": "caad1e89566de1b0f09b01d05fae83f5a64ec95282340406b1dc09791e6aafca",
+    "celda_169_sha256": "8508fc84e8aad5f3ea4ecea7ebab58ebe9d453c29cffe8b638f62f5fbe7592fd",
+    "fine_difficulty_npy_sha256": "44eb2a22e83d0d42ca64978ee9d9ec601973dca499f98b824fbf0590db157564",
+    "ext_difficulty_npy_sha256": "44eb2a22e83d0d42ca64978ee9d9ec601973dca499f98b824fbf0590db157564",
+    "ext_weights_npy_sha256": "d4b79177d23db03270dd480a5d94bd41a52c2fcf2d24c1a87a16388f7179b4c6",
+    "e3_csv_sha256": "9ea5cde08f1493612265ad9a1ad6a02e40d41e58ad5437e901a83635ff933b88",
+    "f1_informe_json_sha256": "1748c27f503c884893c77844ffb29e2b4ea18d9958238b87d2df590311ccf4b9",
+    "informes_F5_originales_sha256": {
+      "F5A": "4892fb6613105c6b1e8f04f075977d8cbd47550721a003a9ccecedd76901e903",
+      "F5B": "86fcf7f332daeb3cf8735e5b0fa1d8e27362e8865045761da39ad371d86d857b",
+      "F5C": "023283d4c9a1f0af3e275bf4933b1000603b643f82a36ff168edbf59e623823b",
+      "F5D": "e45d3fb53d23da6953d2923a082fb100aef4068b47ce5f1acdfb5b9c38da4824"
+    }
+  },
+  "comparaciones_7483": {
+    "fine_vs_ext": {
+      "n": 7483,
+      "max_error_abs": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "n_exactamente_iguales_float64": 7483,
+      "n_dentro_1e_minus_7": 7483,
+      "n_dentro_1e_minus_6": 7483,
+      "max_error_tras_cast_a_float32": 0.0
+    },
+    "fine_vs_e3_historico": {
+      "n": 7483,
+      "max_error_abs": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "n_exactamente_iguales_float64": 7483,
+      "n_dentro_1e_minus_7": 7483,
+      "n_dentro_1e_minus_6": 7483,
+      "max_error_tras_cast_a_float32": 0.0
+    },
+    "fine_vs_e3_reproducido": {
+      "n": 7483,
+      "max_error_abs": 1.1920928955078125e-07,
+      "mae": 9.618148946449844e-09,
+      "rmse": 2.2902043570680123e-08,
+      "n_exactamente_iguales_float64": 5950,
+      "n_dentro_1e_minus_7": 7445,
+      "n_dentro_1e_minus_6": 7483,
+      "max_error_tras_cast_a_float32": 1.1920928955078125e-07
+    },
+    "e3_historico_vs_reproducido": {
+      "n": 7483,
+      "max_error_abs": 1.1920928955078125e-07,
+      "mae": 9.618148946449844e-09,
+      "rmse": 2.2902043570680123e-08,
+      "n_exactamente_iguales_float64": 5950,
+      "n_dentro_1e_minus_7": 7445,
+      "n_dentro_1e_minus_6": 7483,
+      "max_error_tras_cast_a_float32": 1.1920928955078125e-07
+    },
+    "cobertura_e3": {
+      "n": 7483,
+      "folds": {
+        "1": 1497,
+        "2": 1497,
+        "3": 1497,
+        "4": 1496,
+        "5": 1496
+      },
+      "indices_duplicados": 0,
+      "indices_faltantes": 0
+    }
+  },
+  "semillas_y_modos_oof": {
+    "n_splits": 5,
+    "random_state": 1300042,
+    "r_plus": 96,
+    "r_minus": 64,
+    "weights": null
+  },
+  "guardas_reutilizacion": {
+    "cache_fine_ext_verifica_presencia_dict_y_claves": true,
+    "cache_fine_ext_verifica_identidad_folds_seeds_orden": false,
+    "full_fine_ext_verifica_existencia_y_longitud": true,
+    "full_fine_ext_verifica_orden_hash_semillas_config": false
+  },
+  "phi3_soporte": {
+    "celda_productora": 166,
+    "celda_consumidora": 167,
+    "determinado_sobre": "TRAIN completo antes de folds OOF",
+    "dimension_global": 8399,
+    "n_train": 7483,
+    "hold_con_tripleta_ausente_de_FIT": 1486,
+    "fraccion_train_afectada": 0.19858345583322198,
+    "por_fold": [
+      {
+        "fold": 1,
+        "fit": 5986,
+        "hold": 1497,
+        "soporte_fit": 7779,
+        "soporte_global": 8399,
+        "triples_globales_ausentes_en_fit": 620,
+        "hold_con_triple_nuevo": 292
+      },
+      {
+        "fold": 2,
+        "fit": 5986,
+        "hold": 1497,
+        "soporte_fit": 7831,
+        "soporte_global": 8399,
+        "triples_globales_ausentes_en_fit": 568,
+        "hold_con_triple_nuevo": 291
+      },
+      {
+        "fold": 3,
+        "fit": 5986,
+        "hold": 1497,
+        "soporte_fit": 7876,
+        "soporte_global": 8399,
+        "triples_globales_ausentes_en_fit": 523,
+        "hold_con_triple_nuevo": 282
+      },
+      {
+        "fold": 4,
+        "fit": 5987,
+        "hold": 1496,
+        "soporte_fit": 7749,
+        "soporte_global": 8399,
+        "triples_globales_ausentes_en_fit": 650,
+        "hold_con_triple_nuevo": 304
+      },
+      {
+        "fold": 5,
+        "fit": 5987,
+        "hold": 1496,
+        "soporte_fit": 7716,
+        "soporte_global": 8399,
+        "triples_globales_ausentes_en_fit": 683,
+        "hold_con_triple_nuevo": 317
+      }
+    ]
+  },
+  "comparacion_contexto_E3_F4C": {
+    "e3_roc_auc": 0.8857203102578132,
+    "f4c_roc_auc": 0.8746036817972036,
+    "nota": "No es efecto causal aislado: splits, ajuste y soporte cambian"
+  },
+  "dictamen": {
+    "proveniencia_numerica": "RESPALDADA: FINE=EXT=E3 historico; E3 reproducido dentro de 1e-6",
+    "fit_hold_operador": "RESPALDADO EN FUENTE Y E3",
+    "upstream_inductivo": "NO; soporte Phi3 proviene de TRAIN completo",
+    "fuga_de_etiquetas": "NO DEMOSTRADA NI EXCLUIDA GLOBALMENTE",
+    "cronologia_original": "NO CERTIFICADA",
+    "val_test": "NO EXAMINADOS EN F5"
+  },
+  "limitaciones": [
+    "La inspeccion estatica y las comparaciones numericas no autentican fechas ni cual rama produjo originalmente archivos NPY",
+    "F5D cita el informe agregado F1 ya archivado; no realiza nuevo experimento sobre coordenadas",
+    "Soporte global de caracteristicas no implica por si solo fuga supervisada o sesgo de AUC de magnitud conocida",
+    "E3 y F4C cambian multiple factores; no atribuir causalidad a diferencia de AUC",
+    "F5C no certifica que todos los objetos intermedios del kernel estuvieran correctamente inicializados"
+  ]
+}
