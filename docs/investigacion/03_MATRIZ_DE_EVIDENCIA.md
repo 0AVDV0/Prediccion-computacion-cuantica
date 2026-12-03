@@ -1,8 +1,8 @@
 # H2B2A7 — Matriz de evidencia y alcance de las afirmaciones
 
-> **Estado:** borrador documental v0.3, ampliado con E22–E31 para revisión científica. **No constituye una nueva evaluación, auditoría ejecutada ni certificación experimental.**
+> **Estado:** matriz documental v0.4, ampliada con E32–E39 tras la publicacion de E3-F4-D. La integracion documental no constituye una evaluacion experimental adicional ni prueba de validacion externa.
 >
-> **Base:** integraciones INTEGRACIÓN-00/01, síntesis 3D en `develop` y cierres de procedencia posteriores conservados fuera de Git.
+> **Base:** integraciones INTEGRACIÓN-00/01, sintesis 3D, documentos 08-10 y evidencias publicadas en `reports/H2B2A7_OOF_BWS_F4/`.
 >
 > **Propósito:** vincular una afirmación concreta con su fuente, el tipo de prueba realmente disponible y lo que no se puede inferir.
 
@@ -55,6 +55,14 @@ Una evidencia del primer o segundo tipo **no implica** automáticamente las del 
 | E29 | A4-1C tiene $W_2=BC$, $B^\top B\approx I$, rango dos, dos expectativas Pauli físicas y salidas INNER reproducidas. | `AUDITORIA_INDEPENDIENTE_A4_1C.txt`; fuente C036; [resultados §12](05_RESULTADOS_Y_AUDITORIAS_H2B2.md). | **VERIFICADO NUMÉRICAMENTE en geometría/checkpoint/INNER** | ALS 3/3 no convergidos; residuo final bloque $B\approx0.0114353$; AUC histórica y costo físico no confirmados. |
 | E30 | A4-1D conserva rango dos y reproduce checkpoint/scores del modelo *task-aware*. | `AUDITORIA_INDEPENDIENTE_A4_1D.txt`; fuente C037; [resultados §12](05_RESULTADOS_Y_AUDITORIAS_H2B2.md). | **VERIFICADO NUMÉRICAMENTE en geometría/checkpoint/INNER** | Pérdida supervisada de ranking no reconstruida sin etiquetas/pares; AUC histórica $0.951494$, menor que A4-1C. |
 | E31 | A4-1D2 SAFE reproduce el criterio de selección histórico entre INIT_ONLY/REFINED, rango dos, scores y expectativas desde PSI7. | `AUDITORIA_INDEPENDIENTE_A4_1D2.txt`; fuente C038; [resultados §12](05_RESULTADOS_Y_AUDITORIAS_H2B2.md). | **VERIFICADO NUMÉRICAMENTE en selección archivada/checkpoint/INNER** | Regla basada en TUNE histórico; no se auditaron índices FIT/TUNE ni trayectoria final de gradientes; AUC INNER VAL $0.967330$ no confirmatoria. |
+| E32 | El operador BWS ponderado Helstrom512 archivado satisface la ecuacion propia en sus 512 modos (320 positivos y 192 negativos), y los 7.483 pesos se reconstruyen desde dificultades archivadas con Smooth-L2-K10. | [Documento 09](09_BWS_512_MODOS_Y_PESOS_AUDITORIA_20261122.md) y [evidencia BWS512](../../reports/H2B2A7_PHI3_HELSTROM512_BWS/README_BWS_512.md). | **RESPALDADO numéricamente dentro de tolerancias** | La reconstruccion algebraica no autentica el origen OOF de las dificultades, la cronologia, ni la extremalidad espectral global. Este operador ponderado no es el mismo que los operadores F4-B. |
+| E33 | E3 reproduce las 7.483 puntuaciones OOF historicas del clasificador Phi3-Helstrom no ponderado a tolerancia 1e-6; la AUC consolidada es 0.885720310258. | [Documento 10, §3](10_OOF_BWS_REPRODUCCION_Y_VALIDACION_AGRUPADA_20261129.md) y [reporte E3](../../reports/H2B2A7_OOF_BWS_F4/AUDITORIA_OOF_ETAPA_E3_CONSOLIDACION_FINAL_RESULTADO.json). | **RESPALDADO numéricamente para E3** | Reproduccion retrospectiva ≠ validacion prospectiva; no demuestra que todo el preprocesamiento upstream fuese independiente del HOLD. No confundir esta etapa E3 con el identificador E03 (H1). |
+| E34 | F1/F2 identifican 6.151 grupos composicionales exactos redondeados a 12 decimales; 1.872 HOLD historicos tenian composicion vista en FIT, y existen 54 grupos con etiquetas discordantes. | [Documento 10, §4](10_OOF_BWS_REPRODUCCION_Y_VALIDACION_AGRUPADA_20261129.md), [F1](../../reports/H2B2A7_OOF_BWS_F4/AUDITORIA_PHI3_ETAPA_F1_SOPORTE_POR_FOLD_RESULTADO.json) y [F2](../../reports/H2B2A7_OOF_BWS_F4/AUDITORIA_PHI3_ETAPA_F2_SOLAPAMIENTO_COMPOSICIONAL_Y_METRICAS_RESULTADO.json). | **RESPALDADO para el criterio composicional definido** | Igualdad composicional no implica identidad estructural, ni cuantifica por si sola fuga de etiquetas o efecto causal en AUC. |
+| E35 | F3 examina la sensibilidad del OOF historico a la masa perdida fuera del soporte FIT; el contrafactual cambia la AUC de 0.885720 a 0.886057 sin cambiar decisiones. | [Documento 10, §4](10_OOF_BWS_REPRODUCCION_Y_VALIDACION_AGRUPADA_20261129.md), [F3-A](../../reports/H2B2A7_OOF_BWS_F4/AUDITORIA_HELSTROM_ETAPA_F3A_FORMULA_Y_SOPORTE_RESULTADO.json) y [F3-B](../../reports/H2B2A7_OOF_BWS_F4/AUDITORIA_HELSTROM_ETAPA_F3B_CONTRAFACTUAL_RENORMALIZACION_RESULTADO.json). | **RESPALDADO como analisis contrafactual** | Renormalizar scores no sustituye ajuste FIT-only ni separacion por grupos; no es una nueva validacion grouped-CV. |
+| E36 | F4-A construye cinco particiones StratifiedGroupKFold con HOLD disjuntos y cero coincidencias composicionales FIT/HOLD bajo clave de 84 fracciones normalizadas redondeadas a 12 decimales. | [Documento 10, §5](10_OOF_BWS_REPRODUCCION_Y_VALIDACION_AGRUPADA_20261129.md) y [reporte F4-A](../../reports/H2B2A7_OOF_BWS_F4/AUDITORIA_F4A_PARTICIONES_AGRUPADAS_RESULTADO.json). | **RESPALDADO para la particion y clave definidas** | Cero coincidencias exactas no excluye familias quimicas relacionadas ni demuestra aislamiento de cada decision upstream. |
+| E37 | F4-B efectua cinco ajustes Helstrom nuevos, no ponderados, con soporte Phi3 construido solo desde FIT y 96 modos positivos + 64 negativos por fold. | [Documento 10, §5](10_OOF_BWS_REPRODUCCION_Y_VALIDACION_AGRUPADA_20261129.md), [scripts F4-B](../../scripts/auditoria/AUDITAR_HELSTROM_F4B_PILOTO_AGRUPADO_FIT_ONLY.py) y [consolidacion F4-C](../../reports/H2B2A7_OOF_BWS_F4/AUDITORIA_F4C_CONSOLIDACION_AGRUPADA.json). | **RESPALDADO para los cinco ajustes reportados** | Estos modelos son distintos de la base historica ponderada de 512 modos; los artefactos espectrales binarios permanecen fuera de Git. |
+| E38 | F4-C consolida 7.483 scores OOF agrupados sin duplicados; accuracy 0.792863824669 y AUC 0.874603681797, frente a AUC E3 de 0.885720310258. | [Documento 10, §5](10_OOF_BWS_REPRODUCCION_Y_VALIDACION_AGRUPADA_20261129.md) y [reporte F4-C](../../reports/H2B2A7_OOF_BWS_F4/AUDITORIA_F4C_CONSOLIDACION_AGRUPADA.json). | **RESPALDADO descriptivamente para TRAIN agrupado** | La diferencia de AUC -0.011117 no aísla causalmente duplicados, ya que cambian particiones, soportes FIT y modelos; no es prueba externa ni intervalo de confianza. |
+| E39 | F4-D verifica los 800 pares propios de los cinco operadores F4-B: 800/800 pasan el umbral relativo 1e-4; maximo residuo relativo 2.324890109e-6. | [Documento 10, §6](10_OOF_BWS_REPRODUCCION_Y_VALIDACION_AGRUPADA_20261129.md) y [reporte F4-D](../../reports/H2B2A7_OOF_BWS_F4/AUDITORIA_F4D_RESIDUOS_800_MODOS_RESULTADO.json). | **RESPALDADO numéricamente bajo el umbral diagnostico** | Residuos pequeños no demuestran optimalidad espectral global, independencia upstream, ausencia de sesgo de seleccion ni generalizacion externa. |
 
 ## 3. Métricas que no deben mezclarse
 
@@ -71,6 +79,9 @@ Una evidencia del primer o segundo tipo **no implica** automáticamente las del 
 | QWC24 ideal | Outer hold archivado | 1.497 | AUC ≈0,91248910 | Descriptivo. |
 | QWC64 ideal | Outer hold archivado | 1.497 | AUC ≈0,91779707 | Descriptivo. |
 
+| Phi3-Helstrom E3 historico (no ponderado) | TRAIN OOF, 5 folds aleatorios | 7.483 | AUC 0.885720310258; accuracy 0.798342910597 | Reconstruccion retrospectiva; HOLD con composiciones compartidas con FIT. |
+| Phi3-Helstrom F4-C (no ponderado) | TRAIN OOF, 5 folds agrupados FIT-only | 7.483 | AUC 0.874603681797; accuracy 0.792863824669 | Comparacion descriptiva con E3; las particiones y el soporte cambian. |
+
 **Prohibido interpretar:** la distancia entre AUC de métodos evaluados sobre *splits* distintos como una mejora pareada, o una coincidencia de AUC agregada como coincidencia de cada predicción individual.
 
 ## 4. Dependencias abiertas y decisión editorial
@@ -83,6 +94,10 @@ Una evidencia del primer o segundo tipo **no implica** automáticamente las del 
 | Identidad de la arquitectura final congelada | Hay variantes Student 1E/1F, SAFE y QWC bajo protocolos distintos. | No declarar que la mejor AUC entre variantes equivale a una arquitectura final preregistrada. |
 | Procedencia histórica QPY de 1F | Implementación numérica reconstruida; QPY histórico propio no cotejado. | Citar únicamente el alcance realmente verificado de INTEGRACIÓN-01. |
 | Presupuesto físico end-to-end | Faltan preparación, compilación, medición y lectura homogéneas. | No reivindicar ventaja de recursos ni velocidad QPU. |
+
+| Origen de dificultades Smooth-L2-K10 | BWS512 verifica pesos reconstruidos desde dificultades archivadas, pero falta identificar el productor historico, sus indices OOF y su independencia upstream. | No declarar independencia OOF de los pesos sin la auditoria de procedencia. |
+| Extremos globales del espectro BWS / F4-B | Se verificaron residuos de 512 modos ponderados y 800 modos agrupados, no cotas del espectro excluido. | No afirmar extremalidad global ni rango optimo sobre la sola base de residuos. |
+| Incertidumbre estadistica E3 frente a F4-C | Hay diferencia descriptiva de AUC -0.011117 sobre las mismas 7.483 composiciones/filas de TRAIN, pero faltan intervalos. | Definir bootstrap pareado por grupos composicionales; evitar interpretacion causal de la diferencia. |
 
 ## 5. Requisitos para una evaluación prospectiva
 
@@ -104,6 +119,9 @@ Este protocolo es **una propuesta**, no un experimento ejecutado ni una reparaci
 - [Mapa científico](00_MAPA_CIENTIFICO.md), [arquitectura](01_ARQUITECTURA_H2B2A7.md) y [linaje](02_LINEAJE_EXPERIMENTAL.md).
 - [INTEGRACIÓN-00](../H2B2A7_INTEGRACION_00.md), [INTEGRACIÓN-01](../H2B2A7_INTEGRACION_01.md) y [síntesis 3D](../../reports/H2B2A7_CONSOLIDACION/H2B2A7_3D_SINTESIS_20261113T184850523066Z/3D_INFORME.md).
 
+- [Trazabilidad Phi3](08_PHI3_HELSTROM512_BWS_TRAZABILIDAD_20261122.md), [auditoria BWS512 ponderada](09_BWS_512_MODOS_Y_PESOS_AUDITORIA_20261122.md) y [reproduccion E3-F4-D](10_OOF_BWS_REPRODUCCION_Y_VALIDACION_AGRUPADA_20261129.md).
+- [Paquete de evidencias E3-F4-D](../../reports/H2B2A7_OOF_BWS_F4/README.md) y [manifiesto SHA-256](../../reports/H2B2A7_OOF_BWS_F4/MANIFIESTO_SHA256.csv).
+
 ### Evidencias locales no incorporadas automáticamente al repositorio
 
 `AUDITORIA_XV_CERTIFICACION_COMPOSICIONAL_H2B2A7.txt`, `AUDITORIA_XVIII_TRAZABILIDAD_TEACHERS_FOLD_SAFETY_H2B2A7.txt`, `AUDITORIA_XXII_LINEAJE_CV_TEACHER_H2B2A7.txt`, `AUDITORIA_XXIII_ORIGEN_SUPERVISION_R3_Y_BASES_H2B2A7.txt`, `AUDITORIA_XXIV_CIERRE_H1_R3_Y_REUSO_HOLD_H2B2A7.txt`, `CIERRE_TRAZABILIDAD_H2B1E1_H2B2A7.txt` y `CIERRE_FINAL_FUENTE_OSTAR_Y_DECISION_C5_H2B2A7.txt`.
@@ -112,6 +130,6 @@ Este protocolo es **una propuesta**, no un experimento ejecutado ni una reparaci
 
 ---
 
-**Próxima revisión de este documento:** reconciliar SHA256 verificables de las fuentes locales seleccionadas con un manifiesto publicable; E22–E31 describen el alcance auditado, no evaluaciones confirmatorias.
+**Próxima revisión de este documento:** auditar la generacion historica de dificultades Smooth-L2-K10, cuantificar la incertidumbre agrupada E3/F4-C y fijar un protocolo prospectivo antes de acceder a VAL/TEST. E22–E39 contienen evidencias de alcances distintos, no validaciones confirmatorias intercambiables.
 
 **Actualización de procedencia v0.2:** hashes de los artefactos históricos y cuadro de errores por fold en la sección §4.2 del documento de arquitectura. La reconstrucción del observable queda certificada; la evaluación final del pipeline continúa siendo retrospectiva.
